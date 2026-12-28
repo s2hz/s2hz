@@ -3,7 +3,8 @@ const form=document.querySelector('#contact form');if(form)form.addEventListener
 fetch(SB.url+'/rest/v1/messages',{method:'POST',keepalive:true,headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(['nom','telephone','email','message'].map(k=>[k,d.get(k)])))})});
 let rows;const T=s=>window.tr?tr(s):s,el=(t,x)=>{const e=document.createElement(t);e.textContent=x||'';return e};
 function draw(){if(!rows)return;if(id=='home'){const r=rows[0];['.hero h1','.hero p','main section p'].forEach((q,i)=>document.querySelector(q).textContent=T(r['abc'[i]]));return}
-document.querySelector('main .grid').replaceChildren(...rows.map(r=>{const d=el('div');if(id=='team')d.append(el('span',(r.a||'?').slice(0,2).toUpperCase()),el('h2',T(r.a)),el('p',T(r.b)));
-else d.append(el('h3',T(r.a)),el('p',r.b),el('strong',r.c?r.c+' DH TTC':''));return d}))}
+document.querySelector('main .grid').replaceChildren(...rows.map(r=>{const d=el('div'),team=id=='team';let pic;if(r.img){pic=el('img');pic.src=r.img;pic.alt=r.a||'';pic.style.cssText=team?'width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px':'width:100%;height:190px;object-fit:cover;display:block;margin-bottom:12px'}
+if(team)d.append(pic||el('span',(r.a||'?').slice(0,2).toUpperCase()),el('h2',T(r.a)),el('p',T(r.b)));
+else{if(pic)d.append(pic);d.append(el('h3',T(r.a)),el('p',r.b),el('strong',r.c?r.c+' DH TTC':''))}return d}))}
 addEventListener('lang',draw);
 fetch(SB.url+'/rest/v1/content?select=data&id=eq.'+id,{headers:{apikey:SB.key}}).then(r=>r.json()).then(j=>{rows=j[0]&&j[0].data;draw()}).catch(()=>{})})();
